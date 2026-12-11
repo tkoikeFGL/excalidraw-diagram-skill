@@ -456,6 +456,27 @@ cd .claude/skills/excalidraw-diagram/references && uv run python render_excalidr
 
 This outputs a PNG next to the `.excalidraw` file. Then use the **Read tool** on the PNG to actually view it.
 
+### On this machine (PKA)
+
+- **Save location.** Always save `.excalidraw` files and their rendered `.png` under
+  `G:\マイドライブ\PKA\vault\Excalidraw\`. It is the Obsidian vault's native Excalidraw folder, so
+  diagrams saved there are indexed and linkable from vault notes.
+- **Render** (the skill is installed in the user folder, not the project):
+
+  ```bash
+  cd "C:\Users\tkoike\.claude\skills\excalidraw-diagram\references" && uv run python render_excalidraw.py "G:\マイドライブ\PKA\vault\Excalidraw\<name>.excalidraw"
+  ```
+
+- **Hybrid draft.** `references/llm_draft.py` has a local model write the element JSON from a
+  spec file; Claude then runs the render loop above on the result.
+
+  ```bash
+  py -3 "C:\Users\tkoike\.claude\skills\excalidraw-diagram\references\llm_draft.py" spec.txt "G:\マイドライブ\PKA\vault\Excalidraw\<name>.excalidraw"
+  ```
+
+  Default: `phi4:latest` on the 3090 box. `--local` uses `qwen3.8:latest` on the 4090;
+  `--model` and `--endpoint` override.
+
 ### The Loop
 
 After generating the initial JSON, run this cycle:
